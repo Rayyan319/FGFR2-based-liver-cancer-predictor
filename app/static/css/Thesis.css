@@ -1,0 +1,386 @@
+/* Color Variables */
+:root {
+    --bg-light: #f0f8ff;
+    --bg-dark: #121212;
+    --text-light: #111;
+    --text-dark: #f1f1f1;
+    --node-light: #ffffff;
+    --node-dark: #1e1e1e;
+    --accent: #00bcd4;
+}
+
+/* Ensure page content starts after navbar */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.4s, color 0.4s;
+    background: var(--bg-light);
+    color: var(--text-light);
+    overflow-x: hidden;
+    /* Add top padding for navbar height (adjust if navbar height changes) */
+    padding-top: 150px;
+}
+
+body.dark {
+    background: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* Background Animation */
+.background {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 20% 30%, #00bcd440 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, #ff408140 0%, transparent 60%);
+    z-index: -1;
+    animation: pulse 10s infinite alternate ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+/* NAVBAR COMPATIBILITY */
+.navbar {
+    box-sizing: border-box;
+    background: linear-gradient(rgba(44,62,80,0.45), rgba(44,62,80,0.15)),
+        url('https://img.freepik.com/free-vector/medical-healthcare-blue-color_1017-26807.jpg?ga=GA1.1.1651392392.1748075051&semt=ais_hybrid&w=740') no-repeat center center;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    width: 100%;
+    background-size: cover;
+    opacity: 0.95;
+    z-index: 100;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.3rem;
+    color: #178787;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+    font-weight: bold;
+    gap: 10px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0 32px 0 0;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+    background: #19CEB6;
+    color: #fff;
+}
+
+.nav-action-btn {
+    background-color: #178787;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 1rem;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: background 0.2s;
+}
+
+.nav-action-btn:hover {
+    background-color: #c91919;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: #178787;
+    min-width: 180px;
+    box-shadow: 0 8px 16px rgba(44,62,80,0.10);
+    border-radius: 0 0 8px 8px;
+    z-index: 200;
+    left: 0;
+    top: 100%;
+    padding: 0;
+}
+
+.dropdown-content li {
+    width: 100%;
+    list-style: none;
+}
+
+.dropdown-content a {
+    color: #ecf0f1;
+    padding: 12px 18px;
+    display: block;
+    border-radius: 0;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* Toggle & Export Buttons - Always Visible */
+.toggle-btn, .export-btn {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background: var(--accent);
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 101;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+}
+.export-btn {
+    top: 140px;
+}
+
+/* Main Title */
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--accent);
+    font-size: 3em;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main Layout */
+.container {
+    display: flex;
+    margin-top: 30px;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    position: sticky;
+    top: 100px;
+    padding: 20px;
+    width: 200px;
+    background: var(--node-light);
+    border-right: 2px solid var(--accent);
+    height: calc(100vh - 100px);
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.dark .sidebar {
+    background: var(--node-dark);
+}
+
+.sidebar a {
+    display: block;
+    margin-bottom: 15px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.sidebar a:hover {
+    color: #f39c12;
+}
+
+/* Flowchart Area */
+.flowchart {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 80px;
+    padding: 60px 20px;
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+}
+
+/* Node Cards */
+.node {
+    background: var(--node-light);
+    padding: 25px 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-width: 700px;
+    transition: background 0.4s, color 0.4s, transform 0.3s;
+    cursor: pointer;
+}
+
+body.dark .node {
+    background: var(--node-dark);
+}
+
+.node:hover {
+    transform: scale(1.03);
+}
+
+.node h3 {
+    margin: 0;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.node-content {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+}
+
+.node.open .node-content {
+    max-height: 1000px;
+    opacity: 1;
+}
+
+/* Arrows Between Nodes */
+.arrow {
+    width: 4px;
+    height: 60px;
+    background: var(--accent);
+    margin-top: -40px;
+    border-radius: 2px;
+    position: relative;
+}
+
+.arrow::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: -6px;
+    border: 6px solid transparent;
+    border-top-color: var(--accent);
+}
+
+/* Footer Compatibility */
+.footer-section {
+    background: #178787;
+    color: #fff;
+    padding: 32px 0 12px 0;
+    margin-top: 40px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #f39c12;
+}
+
+.footer-copy {
+    width: 100%;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #ecf0f1;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 2px solid var(--accent);
+        position: static;
+        top: unset;
+    }
+    .flowchart {
+        padding: 30px 4vw;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 10px 8px;
+    }
+    .nav-links {
+        flex-direction: column;
+        gap: 8px;
+        padding: 0;
+    }
+    .container {
+        margin-top: 10px;
+    }
+    .sidebar {
+        padding: 10px;
+    }
+    .flowchart {
+        gap: 40px;
+        padding: 20px 2vw;
+    }
+    .toggle-btn, .export-btn {
+        right: 10px;
+        top: 80px;
+        font-size: 0.95rem;
+        padding: 8px 12px;
+    }
+    .export-btn {
+        top: 120px;
+    }
+}

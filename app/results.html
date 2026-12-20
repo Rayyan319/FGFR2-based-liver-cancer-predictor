@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gene Prediction Results</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/result.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="static/image/virus.png" alt="Logo" style="height:40px;vertical-align:middle;">
+            Liver Cancer Analysis Tool
+        </a>
+        <ul class="nav-links">
+            <li><a href="FGFR2_WorkFlow_Chart.html">Research Workflow</a></li>
+            <li>
+                <button class="check-health-btn" onclick="window.location.href='dataset.html'">
+                    <i class="fa-solid fa-flask"></i> Run Prediction
+                </button>
+            </li>
+        </ul>
+    </div>
+<div class="container" style="margin-top:120px;">
+    <h1>Prediction Outcome</h1>
+    <div class="dial-section">
+        <div class="percentage-dial" id="percentage-dial">
+            <div class="dial-inner">
+                <span id="dial-value">0%</span>
+            </div>
+        </div>
+        <div id="prediction-label" class="prediction-label">Loading...</div>
+    </div>
+    <div id="batch-results" style="display:none;">
+        <h2>Prediction for Each Sample</h2>
+        <p id="missing-note"></p>
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Sample ID</th>
+                    <th>Tumour Probability (%)</th>
+                    <th>Predicted Class</th>
+                </tr>
+            </thead>
+            <tbody id="results-table-body"></tbody>
+        </table>
+    </div>
+    <p class="disclaimer">Research prototype only. These predictions come from a machine learning model and are not a medical diagnosis.</p>
+    <button class="back-button" onclick="window.location.href='dataset.html'">Run Another Prediction</button>
+
+    <div class="prevention-card">
+        <h2>Preventive Suggestions for Liver Cancer</h2>
+        <ul>
+            <li>Get vaccinated against hepatitis B.</li>
+            <li>Avoid excessive alcohol consumption.</li>
+            <li>Maintain a healthy weight and balanced diet.</li>
+            <li>Avoid exposure to toxins (e.g., aflatoxins, industrial chemicals).</li>
+            <li>Practice safe sex and avoid sharing needles to reduce hepatitis risk.</li>
+            <li>Regularly monitor liver health if you have chronic liver disease.</li>
+            <li>Consult your doctor for regular screenings if you are at risk.</li>
+        </ul>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="static/image/virus.png" alt="Logo" style="height:32px;vertical-align:middle;">
+                <span>Liver Cancer Analysis Tool</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="dataset.html">Tool</a>
+                <a href="FGFR2_WorkFlow_Chart.html">Research Workflow</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2025 Liver Cancer Analysis Tool. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const label = document.getElementById('prediction-label');
+    const stored = localStorage.getItem('genePrediction');
+    if (!stored) {
+        label.textContent = 'No prediction found. Run a prediction first.';
+        return;
+    }
+
+    let result;
+    try {
+        result = JSON.parse(stored);
+    } catch (e) {
+        label.textContent = 'Could not read the prediction.';
+        return;
+    }
+
+    // Whole GEO file: one row per sample
+    if (Array.isArray(result.results)) {
+        document.querySelector('.dial-section').style.display = 'none';
+        document.getElementById('batch-results').style.display = 'block';
+        if (result.missing_values > 0) {
+            document.getElementById('missing-note').textContent =
+                `${result.missing_values} missing values were filled in by the model's imputer.`;
+        }
+        const body = document.getElementById('results-table-body');
+        result.results.forEach(r => {
+            const row = body.insertRow();
+            row.insertCell().textContent = r.sample_id;  // textContent: file content is never run as HTML
+            row.insertCell().textContent = (r.probability * 100).toFixed(1) + '%';
+            row.insertCell().textContent = r.probability >= 0.5 ? 'Tumour' : 'Normal';
+        });
+        return;
+    }
+
+    // One sample: animated dial
+    if (typeof result.probability !== 'number') {
+        label.textContent = 'The prediction is incomplete.';
+        return;
+    }
+    const percent = Math.round(result.probability * 100);
+    const isTumour = percent >= 50;
+    const color = isTumour ? '#e74c3c' : '#27ae60';
+    const dial = document.getElementById('percentage-dial');
+    const dialValue = document.getElementById('dial-value');
+    const step = Math.max(1, Math.round(percent / 75));
+    let current = 0;
+
+    function animate() {
+        const shown = Math.min(current, percent);
+        dial.style.background = `conic-gradient(${color} 0% ${shown}%, #e0e0e0 ${shown}% 100%)`;
+        dialValue.textContent = shown + '%';
+        if (current < percent) {
+            current += step;
+            requestAnimationFrame(animate);
+        } else {
+            label.textContent = isTumour ? 'Tumour-like profile' : 'Normal-like profile';
+            label.classList.add(isTumour ? 'cancer' : 'normal');
+        }
+    }
+    animate();
+});
+</script>
+</body>
+</html>

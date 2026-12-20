@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FGFR2 Gene Signature in Liver Cancer</title>
+  <link href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.css" rel="stylesheet" />
+  <link href="static/css/style.css" rel="stylesheet" />
+  <link href="static/css/Thesis.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <div class="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="static/image/virus.png" alt="Logo" style="height:40px;vertical-align:middle;">
+            Liver Cancer Analysis Tool
+        </a>
+        <ul class="nav-links">
+            <li><a href="FGFR2_WorkFlow_Chart.html">Research Workflow</a></li>
+            <li>
+                <button class="check-health-btn" onclick="window.location.href='dataset.html'">
+                    <i class="fa-solid fa-flask"></i> Run Prediction
+                </button>
+            </li>
+        </ul>
+    </div>
+
+  <div class="background"></div>
+  <button class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+  <button class="export-btn" onclick="window.print()">Export PDF/PNG</button>
+
+  <h1>FGFR2 Gene Signature Workflow</h1>
+  <div class="container">
+    <nav class="sidebar">
+      <a href="#step1">1. Data Acquisition</a>
+      <a href="#step2">2. DEG & Correlation</a>
+      <a href="#step3">3. Common DEG</a>
+      <a href="#step4">4. PPI & GEPIA</a>
+      <a href="#step5">5. Enrichment</a>
+      <a href="#step6">6. Literature</a>
+      <a href="#step7">7. ML Model</a>
+      <a href="#step8">8. Results</a>
+    </nav>
+
+    <div class="flowchart">
+      <div id="step1" class="node" onclick="toggleNode(this)">
+        <h3><i class="lucide lucide-database"></i>1. Data Acquisition</h3>
+        <div class="node-content">
+          <strong>GEO Dataset Retrieval:</strong><br/>
+          Download microarray series GSE107170, GSE69715, GSE41804 from NCBI GEO.<br/><br/>
+          <strong>Sample Preparation:</strong><br/>
+          Organize matched HCC and adjacent normal samples; perform basic quality checks.
+        </p> </div>
+      </div>
+      <div class="arrow"></div>
+
+      <div id="step2" class="node" onclick="toggleNode(this)">
+        <h3><i class="lucide lucide-bar-chart"></i>2. DEG & Correlation Analysis</h3>
+        <div class="node-content">
+          <strong>Differential Expression:</strong><br/>
+          Use GEO2R to calculate logFC and adjusted p-values (thresholds: logFC ≥ 0.6, p ≤ 0.05).<br/><br/>
+          <strong>Correlation with FGFR2:</strong><br/>
+          Compute Pearson correlations; keep genes positively correlated with FGFR2, exclude negatively correlated.
+        </p></div>
+      </div>
+      <div class="arrow"></div>
+
+      <div id="step3" class="node" onclick="toggleNode(this)">
+        <h3><i class="lucide lucide-git-merge"></i>3. Common DEG Identification</h3>
+        <div class="node-content">
+          <strong>Intersection:</strong><br/>
+          Intersect DEGs from all three datasets to yield 87 consistent FGFR2-associated genes.<br/><br/>
+          <strong>MCL Clustering:</strong><br/>
+          Apply Markov Clustering (MCL) on co-expression data to detect sub-modules within the 87 genes.
+        </p></div>
+      </div>
+      <div class="arrow"></div>
+
+      <div id="step4" class="node" onclick="toggleNode(this)">
+        <h3><i class="lucide lucide-network"></i>4. PPI Network & GEPIA Validation</h3>
+        <div class="node-content">
+          <strong>STRING DB Analysis:</strong><br/>
+          Upload 87 genes to STRING DB (medium confidence 0.4); identify a core cluster of 52 highly interconnected proteins.<br/><br/>
+          <strong>GEPIA Expression Check:</strong><br/>
+          Use GEPIA to compare TPM levels in HCC vs. normal liver; confirm all 52 genes are upregulated (p < 0.01).
+        </p></div>
+      </div>
+      <div class="arrow"></div>
+
+      <div id="step5" class="node" onclick="toggleNode(this)">
+        <h3><i class="lucide lucide-flask-conical"></i>5. Enrichment & Functional Annotation</h3>
+        <div class="node-content">
+           <strong>GO & Pathway Analysis:</strong><br/>
+           Perform GO Biological Process, KEGG and Reactome enrichment on the 52-gene cluster to identify FGFR2-related pathways.<br/><br/>
+           <strong>Signature Isolation:</strong><br/>
+           Select the top 19 genes most significantly enriched in FGFR2-driven processes (e.g., cell proliferation, angiogenesis).
+        </p></div>
+      </div>
+      <div class="arrow"></div>
+
+      <div id="step6" class="node" onclick="toggleNode(this)">
+        <h3><i class="lucide lucide-book-open"></i>6. Literature Corroboration</h3>
+        <div class="node-content">
+         <strong>Supporting Study:</strong><br/>
+         Khan et al. (2022) demonstrated FGFR2’s prognostic relevance in HCV-induced HCC, validating our gene signature approach.
+        </p></div>
+      </div>
+      <div class="arrow"></div>
+
+      <div id="step7" class="node" onclick="toggleNode(this)">
+        <h3><i class="lucide lucide-cpu"></i>7. Machine Learning Model</h3>
+        <div class="node-content">
+          <strong>Random Forest Classification:</strong><br/>
+          Train on 80% of samples, test on 20%, with five-fold cross-validation; features are the 19 signature genes.<br/><br/>
+          <strong>Performance:</strong> Accuracy 96%, Sensitivity 94%, Specificity 97%.
+        </p></div>
+      </div>
+      <div class="arrow"></div>
+
+      <div id="step8" class="node" onclick="toggleNode(this)">
+        <h3><i class="lucide lucide-trending-up"></i>8. Results & Future Directions</h3>
+        <div class="node-content">
+           <strong>Key Findings:</strong><br/>
+           87 DEGs → 52 PPI cluster → 19-gene signature → 96% classification accuracy.<br/><br/>
+           <strong>Future Directions:</strong><br/>
+           Clinical validation in independent cohorts, survival analysis, and functional knockdown studies to confirm mechanistic roles.
+        </p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <img src="static/image/virus.png" alt="Logo" style="height:32px;vertical-align:middle;">
+        <span>Liver Cancer Analysis Tool</span>
+      </div>
+      <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="dataset.html">Tool</a>
+                <a href="FGFR2_WorkFlow_Chart.html">Research Workflow</a>
+            </div>
+      <div class="footer-copy">
+        &copy; 2025 Liver Cancer Analysis Tool. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+    }
+
+    function toggleNode(el) {
+      el.classList.toggle("open");
+    }
+  </script>
+</body>
+</html>

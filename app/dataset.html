@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gene Prediction Tool</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/dataset.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="static/image/virus.png" alt="Logo" style="height:40px;vertical-align:middle;">
+            Liver Cancer Analysis Tool
+        </a>
+        <ul class="nav-links">
+            <li><a href="FGFR2_WorkFlow_Chart.html">Research Workflow</a></li>
+            <li>
+                <button class="check-health-btn" onclick="window.location.href='dataset.html'">
+                    <i class="fa-solid fa-flask"></i> Run Prediction
+                </button>
+            </li>
+        </ul>
+    </div>
+    <div class="text-container">
+        <h1>Gene Prediction Tool</h1>
+        <h3>How to use it</h3>
+        <p>Upload one of two file types:</p>
+        <p><strong>GEO Series Matrix (.txt):</strong> a whole dataset downloaded from NCBI GEO. The tool reads every sample in the file and returns a tumour probability for each one.</p>
+        <p><strong>CSV:</strong> one sample. The first row holds gene names and the second row holds that sample's expression values, in the order the model expects.</p>
+        <p class="disclaimer">Research prototype only. The predictions are not a medical diagnosis.</p>
+    </div>
+    <div class="container dataset-container">
+        <h1>Run a Prediction</h1>
+        <div class="elongated-tool-container">
+            <label for="file-upload" class="upload-button">Select Dataset File</label>
+            <input type="file" id="file-upload" accept=".csv, .txt">
+            <span id="file-name"></span>
+            <button class="result-button" id="predict-btn">Make Prediction</button>
+        </div>
+        <button class="back-button" style="margin-top:24px;" onclick="window.location.href='index.html'">Back to Description</button>
+    </div>
+    <div id="custom-modal">
+        <div>
+            <span id='modal-message'></span>
+            <br><br>
+            <button onclick="document.getElementById('custom-modal').style.display='none'">OK</button>
+        </div>
+    </div>
+    <div class="articles-row">
+        <article class="article-card">
+            <h3>Liver Cancer and FGFR2</h3>
+            <p>Liver cancer, primarily hepatocellular carcinoma (HCC), is a leading cause of cancer-related deaths worldwide. It often arises in the context of chronic liver diseases such as hepatitis B or C infection, alcohol abuse, or non-alcoholic fatty liver disease. One major challenge in liver cancer is its late diagnosis, as early stages are typically asymptomatic. Furthermore, treatment options are limited, and resistance to systemic therapies like sorafenib is common. Tumor heterogeneity, rapid progression, and underlying liver dysfunction also complicate treatment and prognosis.</p>
+        </article>
+        <article class="article-card">
+            <h3>FGFR2's Role in Cancer</h3>
+            <p>Fibroblast Growth Factor Receptor 2 (FGFR2) is a receptor tyrosine kinase involved in cell growth, differentiation, and angiogenesis. In cancer, FGFR2 can become oncogenic through gene fusions, amplifications, or mutations, leading to aberrant signaling that promotes tumorigenesis. FGFR2 alterations are particularly significant in intrahepatic cholangiocarcinoma (a type of liver cancer), breast cancer, and endometrial cancer. Targeted therapies against FGFR2, such as FGFR inhibitors, are being explored and have shown promise, although resistance mechanisms remain a therapeutic hurdle.</p>
+        </article>
+    </div>
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="static/image/virus.png" alt="Logo" style="height:32px;vertical-align:middle;">
+                <span>Liver Cancer Analysis Tool</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="dataset.html">Tool</a>
+                <a href="FGFR2_WorkFlow_Chart.html">Research Workflow</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2025 Liver Cancer Analysis Tool. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    let selectedFile = null;
+
+    function showMessage(text) {
+        document.getElementById('modal-message').textContent = text;
+        document.getElementById('custom-modal').style.display = 'flex';
+    }
+
+    function errorText(result) {
+        if (typeof result.detail === 'string') return result.detail;
+        if (Array.isArray(result.detail)) return 'Every value in the CSV must be a number.';
+        return 'The prediction failed.';
+    }
+
+    document.getElementById('file-upload').addEventListener('change', function (e) {
+        selectedFile = e.target.files[0] || null;
+        document.getElementById('file-name').textContent = selectedFile ? `Selected file: ${selectedFile.name}` : '';
+    });
+
+    document.getElementById('predict-btn').addEventListener('click', async function () {
+        if (!selectedFile) {
+            showMessage('Please select a dataset file before making a prediction.');
+            return;
+        }
+        const text = await selectedFile.text();
+        try {
+            let response;
+            if (text.includes('ID_REF')) {
+                // GEO Series Matrix: send the whole file, get one prediction per sample
+                const form = new FormData();
+                form.append('file', selectedFile);
+                response = await fetch('/predict_geo', { method: 'POST', body: form });
+            } else {
+                // CSV: header row, then one row of expression values
+                const rows = text.trim().split(/\r?\n/);
+                if (rows.length < 2) {
+                    showMessage('The CSV needs a header row and a row of values.');
+                    return;
+                }
+                const values = rows[1].split(',').map(Number);
+                response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ expression_values: values })
+                });
+            }
+            const result = await response.json();
+            if (!response.ok) {
+                showMessage(errorText(result));
+                return;
+            }
+            localStorage.setItem('genePrediction', JSON.stringify(result));
+            window.location.href = 'results.html';
+        } catch (err) {
+            showMessage('Could not reach the server: ' + err.message);
+        }
+    });
+    </script>
+</body>
+</html>

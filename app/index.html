@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Cancer Analysis Tool</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/description.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Oswald:400,500,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Fixed Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html" class="nav-logo">
+            <img src="static/image/virus.png" alt="Logo" style="height:40px;vertical-align:middle;">
+            Liver Cancer Analysis Tool
+        </a>
+        <ul class="nav-links">
+            <li><a href="FGFR2_WorkFlow_Chart.html">Research Workflow</a></li>
+            <li>
+                <button class="check-health-btn" onclick="window.location.href='dataset.html'">
+                    <i class="fa-solid fa-flask"></i> Run Prediction
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Empowering Liver Cancer Research & Care</h1>
+            <p>Access advanced tools and resources for liver cancer analysis, gene prediction, and research insights.</p>
+            <button class="tools-access-btn" onclick="window.location.href='dataset.html'">Tools Access</button>
+        </div>
+    </section> 
+    <div class="banner-marquee">
+        <span>
+            Welcome to the Liver Cancer Analysis Tool &mdash; Empowering research with advanced gene signature discovery and interactive analytics.
+        </span>
+    </div> 
+    <section class="tool-section">
+    <div class="tool-container">
+        <div class="tool-box">
+            <h3>Access the Tool</h3>
+            <p>Start analyzing liver cancer data with our advanced gene signature discovery tool.</p>
+            <a href="dataset.html" class="tool-link-btn">Go to Tool</a>
+        </div>
+        <div class="tool-box">
+            <h3>Tool Description</h3>
+            <p>
+                Upload gene expression data, either one sample as a CSV or a whole GEO Series Matrix file, and get a tumour probability for each sample from the FGFR2-based gene signature. This is a research prototype, not a diagnostic tool.
+            </p>
+        </div>
+    </div>
+</section>
+
+    <section class="research-articles">
+        <h2>Research Articles</h2>
+        <article class="research-article">
+            <h3>Liver Cancer and FGFR2</h3>
+            <p>Liver cancer, primarily hepatocellular carcinoma (HCC), is a leading cause of cancer-related deaths worldwide. It often arises in the context of chronic liver diseases such as hepatitis B or C infection, alcohol abuse, or non-alcoholic fatty liver disease. One major challenge in liver cancer is its late diagnosis, as early stages are typically asymptomatic. Furthermore, treatment options are limited, and resistance to systemic therapies like sorafenib is common. Tumor heterogeneity, rapid progression, and underlying liver dysfunction also complicate treatment and prognosis.</p>
+        </article>
+        <article class="research-article">
+            <h3>FGFR2's Role in Cancer</h3>
+            <p>Fibroblast Growth Factor Receptor 2 (FGFR2) is a receptor tyrosine kinase involved in cell growth, differentiation, and angiogenesis. In cancer, FGFR2 can become oncogenic through gene fusions, amplifications, or mutations, leading to aberrant signaling that promotes tumorigenesis. FGFR2 alterations are particularly significant in intrahepatic cholangiocarcinoma (a type of liver cancer), breast cancer, and endometrial cancer. Targeted therapies against FGFR2, such as FGFR inhibitors, are being explored and have shown promise, although resistance mechanisms remain a therapeutic hurdle.</p>
+        </article>
+        <!-- Add more articles as needed -->
+    </section>
+    <section class="developers-section">
+    <h2>Meet the Developers</h2>
+    <div class="developers-container">
+        <div class="developer-box">
+            <div class="developer-info">
+            <h2>Rayyan Ahmed Minhas</h2>
+            <h3>Bioinformatician/ Data Analyst</h3>
+            <p>Lead Bioinformatician with expertise in cancer genomics and machine learning. Developed the gene signature discovery algorithms for this tool.</p>
+            </div>
+        </div>
+        <div class="developer-box">
+            <div class="developer-info">
+            <h2>Ahmed Rehman Bhatti</h2>
+            <h3>Bioinformatician</h3>
+            <p>A motivated Bioinformatics student with experience in Python, R, and C++ for data analysis and tool development. Proficient
+ in PyMOL for molecular visualization and SPSS for statistical analysis. I also have a strong interest in game development, with
+ growing skills in Unity and Unreal Engine 5. Passionate about combining science and technology in innovative ways.</p>
+            </div>
+        </div>
+        <div class="developer-box">
+            <div class="developer-info">
+            <h2>Talha Shafqat</h2>
+            <h3>Bioinformatician / Data Analyst</h3>
+            <p>Full Stack Developer specializing in scientific web applications. Responsible for the user interface and integration of analysis modules.</p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+<footer class="footer-section">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <img src="static/image/virus.png" alt="Logo" style="height:32px;vertical-align:middle;">
+            <span>Liver Cancer Analysis Tool</span>
+        </div>
+        <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="dataset.html">Tool</a>
+                <a href="FGFR2_WorkFlow_Chart.html">Research Workflow</a>
+            </div>
+        <div class="footer-copy">
+            &copy; 2025 Liver Cancer Analysis Tool. All rights reserved.
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,398 @@
+/* dataset.css */
+.navbar{
+    box-sizing: border-box;
+    background: linear-gradient(rgba(44,62,80,0.45), rgba(44,62,80,0.15)),
+        url('https://img.freepik.com/free-vector/medical-healthcare-blue-color_1017-26807.jpg?ga=GA1.1.1651392392.1748075051&semt=ais_hybrid&w=740') no-repeat center center;
+    position: relative;
+    background-size: cover;
+    opacity: 0.85;
+}
+.text-container {
+    max-width: 800px;
+    margin: 80px auto 32px auto; /* Increased top margin */
+    padding: 32px 28px 24px 28px;
+    background: #f8fafb;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(44,62,80,0.07);
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.text-container h1 {
+    color: #178787;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.text-container h3 {
+    color: #f39c12;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.text-container p {
+    color: #444;
+    font-size: 1.08rem;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 700px) {
+    .text-container {
+        padding: 16px 6px 12px 6px;
+        margin: 24px 4px 18px 4px;
+    }
+    .text-container h1 {
+        font-size: 1.3rem;
+    }
+    .text-container h3 {
+        font-size: 1rem;
+    }
+}
+#upload-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#file-upload {
+    display: none;
+}
+
+.upload-button {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.upload-button:hover {
+    background-color: #2980b9;
+}
+
+#file-name {
+    margin-top: 10px;
+    font-style: italic;
+    color: #777;
+}
+
+#results-section {
+    margin-top: 30px;
+    text-align: left;
+    background-color: #e8f0fe;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+#results-section h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+#gene-predictions {
+    list-style-type: none;
+    padding: 0;
+}
+
+#gene-predictions li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+#gene-predictions li:last-child {
+    border-bottom: none;
+}
+
+.normal-gene {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.tumor-gene {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.back-button {
+    background-color: #178787;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #19CEB6;
+}
+
+.result-button {
+    background-color: #178787;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.result-button:hover {
+    background-color: #e67e22;
+}
+
+/* Modal overlay */
+#custom-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Modal content box */
+#custom-modal > div {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Modal message text */
+#modal-message {
+    font-size: 16px;
+    color: #333;
+}
+
+/* Modal OK button */
+#custom-modal button {
+    background-color: #e67e22;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.tool-access-section {
+    max-width: 700px;
+    margin: 60px auto 40px auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.tool-access-heading {
+    font-size: 2rem;
+    color: #178787;
+    margin-bottom: 24px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    z-index: 2;
+}
+
+.tool-access-container {
+    position: relative;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(44,62,80,0.10);
+    padding: 60px 0 80px 0;
+    overflow: hidden;
+    min-height: 200px;
+}
+
+.tool-bg-svg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.animated-btn {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(-60px);
+    transition: opacity 1s cubic-bezier(.4,0,.2,1), transform 1s cubic-bezier(.4,0,.2,1);
+}
+
+.animated-btn.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Elongated Tool Container --- */
+.elongated-tool-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(44,62,80,0.10);
+    padding: 24px 32px;
+    max-width: 700px;
+    margin: 40px auto 0 auto;
+    gap: 18px;
+}
+
+.elongated-tool-container .upload-button {
+    margin: 0;
+    font-size: 1.1rem;
+    padding: 12px 24px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.elongated-tool-container .upload-button:hover {
+    background-color: #2980b9;
+}
+
+.elongated-tool-container input[type="file"] {
+    display: none;
+}
+
+.elongated-tool-container #file-name {
+    margin-left: 16px;
+    color: #178787;
+    font-size: 1rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.elongated-tool-container .result-button {
+    background-color: #f39c12;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 2px 8px rgba(243, 156, 18, 0.10);
+    margin-left: 16px;
+}
+
+.elongated-tool-container .result-button:hover {
+    background-color: #e67e22;
+    transform: translateY(-2px) scale(1.03);
+}
+
+@media (max-width: 700px) {
+    .elongated-tool-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 18px 10px;
+    }
+    .elongated-tool-container #file-name {
+        margin-left: 0;
+        margin-top: 6px;
+    }
+    .elongated-tool-container .result-button {
+        margin-left: 0;
+    }
+}
+/* Research Articles Row - Flex container for cards */
+.articles-row {
+    display: flex;
+    gap: 24px;
+    padding: 24px 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.article-card {
+    background: #f8fafb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(44,62,80,0.08);
+    padding: 24px 20px 18px 20px;
+    color: #178787;
+    text-decoration: none;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    min-width: 260px;
+    max-width: 350px;
+    flex: 1 1 320px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0;
+}
+
+.article-card h3 {
+    color: #178787;
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    font-family: 'Oswald', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.article-card p {
+    color: #444;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.article-card a {
+    color: #f39c12;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: auto;
+    transition: color 0.2s;
+}
+
+.article-card a:hover {
+    color: #178787;
+    text-decoration: underline;
+}
+
+.article-card:hover {
+    background: #19CEB6;
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(44,62,80,0.16);
+}
+
+@media (max-width: 700px) {
+    .articles-row {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+    .article-card {
+        min-width: 90vw;
+        max-width: 98vw;
+        width: 100%;
+        align-items: flex-start;
+    }
+}
